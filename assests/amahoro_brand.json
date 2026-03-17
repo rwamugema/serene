@@ -1,0 +1,424 @@
+{
+  "brand": {
+    "name": "Amahoro Platform",
+    "version": "1.0.0",
+    "description": "Funeral Management & Marketplace Platform — Brand Identity System"
+  },
+
+  "principles": [
+    {
+      "title": "Dignity over speed",
+      "description": "No aggressive upselling. No countdown timers. Families move at their own pace."
+    },
+    {
+      "title": "Simplicity over features",
+      "description": "Every screen should be usable by a grieving person in under 60 seconds."
+    },
+    {
+      "title": "Trust over automation",
+      "description": "Vendors are human-verified. Products are admin-moderated. No anonymous listings."
+    },
+    {
+      "title": "Manual-first, tech-assisted",
+      "description": "The platform supports human coordination — it does not replace it."
+    }
+  ],
+
+  "colors": {
+    "primary": {
+      "deep_gray": {
+        "hex": "#2e2e2e",
+        "rgb": [46, 46, 46],
+        "css_var": "--deep-gray",
+        "usage": "Primary UI, headers, body text, buttons, all foreground elements"
+      },
+      "charcoal": {
+        "hex": "#1a1a1a",
+        "rgb": [26, 26, 26],
+        "css_var": "--charcoal",
+        "usage": "Hover state for Deep Gray elements"
+      },
+      "soft_white": {
+        "hex": "#f5f5f5",
+        "rgb": [245, 245, 245],
+        "css_var": "--soft-white",
+        "usage": "Page and component backgrounds, text on dark surfaces"
+      },
+      "white": {
+        "hex": "#ffffff",
+        "rgb": [255, 255, 255],
+        "usage": "Card surfaces, input backgrounds"
+      }
+    },
+    "tints": {
+      "note": "All tints are derived from deep-gray (#2e2e2e). No additional accent colors.",
+      "scale": [
+        { "opacity": "6%",  "value": "rgba(46,46,46,0.06)",  "usage": "Subtle hover fills" },
+        { "opacity": "15%", "value": "rgba(46,46,46,0.15)",  "usage": "Muted light borders" },
+        { "opacity": "22%", "value": "rgba(46,46,46,0.22)",  "usage": "Text selection highlight (::selection)" },
+        { "opacity": "44%", "value": "rgba(46,46,46,0.44)",  "usage": "Mid-tone overlays" },
+        { "opacity": "60%", "value": "rgba(46,46,46,0.60)",  "usage": "Muted / secondary text" },
+        { "opacity": "85%", "value": "rgba(46,46,46,0.85)",  "usage": "Near-opaque overlays" },
+        { "opacity": "100%","value": "#2e2e2e",              "usage": "Full deep-gray" }
+      ]
+    },
+    "borders": {
+      "default": "#e0e0e0",
+      "hover": "rgba(46,46,46,0.30)",
+      "usage": "Default border on all cards and inputs; transitions to hover value on interaction"
+    },
+    "selection": {
+      "background": "rgba(46,46,46,0.22)",
+      "color": "#2e2e2e",
+      "css_rule": "::selection"
+    }
+  },
+
+  "typography": {
+    "fonts": {
+      "serif": {
+        "family": "Merriweather",
+        "css_var": "--font-merriweather",
+        "fallback": "Georgia, serif",
+        "usage": "All headings, display text, section titles, card titles"
+      },
+      "sans": {
+        "family": "Lato",
+        "css_var": "--font-lato",
+        "fallback": "Arial, sans-serif",
+        "usage": "Body copy, UI labels, captions, buttons, eyebrows"
+      }
+    },
+    "weights": {
+      "light":      300,
+      "regular":    400,
+      "semibold":   600,
+      "bold":       700,
+      "black":      900
+    },
+    "scale": [
+      { "role": "display",         "family": "Merriweather", "weight": 900, "size": "38–48px", "line_height": 1.1,  "usage": "Hero headings, brand moments" },
+      { "role": "h1",              "family": "Merriweather", "weight": 700, "size": "28px",    "line_height": 1.2,  "usage": "Page titles" },
+      { "role": "h2 / section",    "family": "Merriweather", "weight": 700, "size": "22–32px", "line_height": 1.25, "usage": "Section titles (.section-title class)" },
+      { "role": "h3 / subhead",    "family": "Merriweather", "weight": 400, "size": "18px",    "line_height": 1.3,  "usage": "Sub-sections, card headings" },
+      { "role": "body",            "family": "Lato",         "weight": 400, "size": "16px",    "line_height": 1.7,  "usage": "Main content paragraphs" },
+      { "role": "section-subtitle","family": "Lato",         "weight": 300, "size": "17–18px", "line_height": 1.5,  "usage": ".section-subtitle class, 60% opacity" },
+      { "role": "ui label",        "family": "Lato",         "weight": 600, "size": "13px",    "line_height": 1.4,  "usage": "Buttons, table headers, form labels" },
+      { "role": "eyebrow",         "family": "Lato",         "weight": 700, "size": "10–11px", "line_height": 1.4,  "letter_spacing": "0.18–0.20em", "text_transform": "uppercase", "usage": "Section eyebrows, category tags" },
+      { "role": "caption / small", "family": "Lato",         "weight": 300, "size": "11–12px", "line_height": 1.5,  "usage": "Footnotes, source attribution, helper text" }
+    ],
+    "rendering": {
+      "webkit_font_smoothing": "antialiased",
+      "moz_osx_font_smoothing": "grayscale",
+      "note": "Required on body element for all platforms"
+    },
+    "min_font_size": "10px"
+  },
+
+  "components": {
+    "buttons": {
+      "btn_gold": {
+        "class": "btn-gold",
+        "background": "#2e2e2e",
+        "background_hover": "#1a1a1a",
+        "color": "#f5f5f5",
+        "border": "none",
+        "border_radius": "5–6px",
+        "padding": "11px 22px",
+        "font_family": "Lato",
+        "font_size": "13px",
+        "font_weight": 600,
+        "letter_spacing": "0.02em",
+        "shadow_hover": "0 4px 16px rgba(0,0,0,0.2)",
+        "transition": "background 200ms, box-shadow 200ms",
+        "usage": "Primary CTA, submit actions"
+      },
+      "btn_outline_gold": {
+        "class": "btn-outline-gold",
+        "background": "transparent",
+        "background_hover": "#2e2e2e",
+        "color": "#2e2e2e",
+        "color_hover": "#f5f5f5",
+        "border": "1.5px solid #2e2e2e",
+        "border_radius": "5–6px",
+        "padding": "10px 22px",
+        "font_family": "Lato",
+        "font_size": "13px",
+        "font_weight": 600,
+        "transition": "background 200ms, color 200ms",
+        "usage": "Secondary actions, cancel, back"
+      },
+      "sizes": {
+        "default": { "padding": "11px 22px", "font_size": "13px" },
+        "small":   { "class": "btn-sm", "padding": "7px 14px", "font_size": "11px" }
+      }
+    },
+    "cards": {
+      "card_dark": {
+        "class": "card-dark",
+        "background": "#ffffff",
+        "border": "1px solid #e0e0e0",
+        "border_hover": "rgba(46,46,46,0.30)",
+        "border_radius": "10px",
+        "padding": "20px",
+        "shadow_hover": "0 6px 24px rgba(0,0,0,0.08)",
+        "transition": "border-color 250ms, box-shadow 250ms",
+        "title": {
+          "class": "card-title",
+          "family": "Merriweather",
+          "size": "15px",
+          "weight": 700,
+          "color": "#2e2e2e"
+        },
+        "subtitle": {
+          "class": "card-sub",
+          "family": "Lato",
+          "size": "11px",
+          "color": "rgba(46,46,46,0.60)"
+        },
+        "body": {
+          "class": "card-body",
+          "family": "Lato",
+          "size": "12px",
+          "color": "#2e2e2e",
+          "line_height": 1.6
+        }
+      }
+    },
+    "callout": {
+      "background": "#ffffff",
+      "border_left": "3px solid #2e2e2e",
+      "border_radius": "0 8px 8px 0",
+      "padding": "14px 18px",
+      "font_family": "Lato",
+      "font_size": "13px",
+      "title_font": "Merriweather",
+      "title_size": "14px",
+      "title_weight": 700
+    },
+    "table": {
+      "header_background": "#2e2e2e",
+      "header_color": "#ffffff",
+      "header_font": "Lato",
+      "header_size": "11px",
+      "header_weight": 600,
+      "header_letter_spacing": "0.04em",
+      "header_border_radius": "7px 7px 0 0",
+      "row_background": "#ffffff",
+      "row_alt_background": "#f5f5f5",
+      "row_border": "1px solid #e0e0e0",
+      "cell_padding": "9px 12px",
+      "cell_font": "Lato",
+      "cell_size": "12px"
+    },
+    "section_titles": {
+      "section_title": {
+        "class": "section-title",
+        "font_family": "Merriweather",
+        "font_size": "32px (md: 36px)",
+        "font_weight": 700,
+        "color": "#2e2e2e",
+        "margin_bottom": "8px"
+      },
+      "section_subtitle": {
+        "class": "section-subtitle",
+        "font_family": "Lato",
+        "font_size": "17–18px",
+        "font_weight": 300,
+        "color": "rgba(46,46,46,0.60)",
+        "margin_bottom": "40px"
+      }
+    }
+  },
+
+  "scrollbar": {
+    "width": "6px",
+    "track_background": "#f5f5f5",
+    "thumb_background": "rgba(46,46,46,0.44)",
+    "thumb_border_radius": "3px",
+    "thumb_hover_background": "#2e2e2e"
+  },
+
+  "spacing": {
+    "note": "Use rem for vertical rhythm, px for component-internal gaps",
+    "vertical_rhythm": ["1rem", "1.5rem", "2rem", "3rem"],
+    "component_gaps":  ["8px", "12px", "16px", "24px", "32px"]
+  },
+
+  "border_radius": {
+    "small":   "4px",
+    "default": "8px",
+    "medium":  "10px",
+    "large":   "12px",
+    "pill":    "20px"
+  },
+
+  "transitions": {
+    "default_duration": "200ms",
+    "default_easing":   "ease",
+    "shorthand":        "all 200ms ease",
+    "note": "Applied to all interactive elements. No abrupt state changes."
+  },
+
+  "icons": {
+    "library": "Iconify",
+    "default_set": "mdi",
+    "cdn": "https://cdn.jsdelivr.net/npm/@iconify/iconify@3/dist/iconify.min.js",
+    "default_size": 24,
+    "default_color": "#2e2e2e",
+    "sizes": {
+      "xs":      12,
+      "sm":      16,
+      "md":      20,
+      "default": 24,
+      "lg":      28,
+      "xl":      32,
+      "2xl":     40,
+      "3xl":     48
+    },
+    "usage_rules": {
+      "color": "Always inherit from deep-gray (#2e2e2e) or soft-white (#f5f5f5) on dark surfaces",
+      "sizing": "Use 16px for inline/label icons, 20–24px for standalone UI icons, 32px+ for decorative",
+      "stroke": "Prefer outlined variants for UI icons; filled only for active/selected states",
+      "spacing": "8px gap between icon and accompanying label text",
+      "accessibility": "Always pair with aria-label or a visible text label"
+    },
+    "categories": {
+      "navigation": {
+        "description": "Arrows, chevrons, and directional controls",
+        "icons": [
+          { "name": "arrow_right",       "mdi": "mdi:arrow-right",              "usage": "Proceed, next step, links" },
+          { "name": "arrow_left",        "mdi": "mdi:arrow-left",               "usage": "Go back, previous step" },
+          { "name": "arrow_up",          "mdi": "mdi:arrow-up",                 "usage": "Scroll up, expand upward" },
+          { "name": "arrow_down",        "mdi": "mdi:arrow-down",               "usage": "Scroll down, expand downward" },
+          { "name": "chevron_right",     "mdi": "mdi:chevron-right",            "usage": "List item drill-down, breadcrumb" },
+          { "name": "chevron_left",      "mdi": "mdi:chevron-left",             "usage": "Back navigation, carousel prev" },
+          { "name": "chevron_up",        "mdi": "mdi:chevron-up",               "usage": "Accordion collapse, sort asc" },
+          { "name": "chevron_down",      "mdi": "mdi:chevron-down",             "usage": "Accordion expand, sort desc, dropdown" },
+          { "name": "chevron_double_right", "mdi": "mdi:chevron-double-right",  "usage": "Skip forward, last page" },
+          { "name": "chevron_double_left",  "mdi": "mdi:chevron-double-left",   "usage": "Skip back, first page" },
+          { "name": "arrow_top_right",   "mdi": "mdi:arrow-top-right",          "usage": "External link, open in new tab" },
+          { "name": "arrow_expand",      "mdi": "mdi:arrow-expand-all",         "usage": "Expand / full-screen toggle" },
+          { "name": "arrow_collapse",    "mdi": "mdi:arrow-collapse-all",       "usage": "Collapse / exit full-screen" },
+          { "name": "swap_horizontal",   "mdi": "mdi:swap-horizontal",          "usage": "Switch between two views or values" },
+          { "name": "menu",              "mdi": "mdi:menu",                     "usage": "Hamburger — mobile nav open" },
+          { "name": "close",             "mdi": "mdi:close",                    "usage": "Dismiss modal, clear input, close drawer" },
+          { "name": "home",              "mdi": "mdi:home-outline",             "usage": "Dashboard / homepage link" }
+        ]
+      },
+      "actions": {
+        "description": "Primary user actions — create, edit, delete, save",
+        "icons": [
+          { "name": "add",               "mdi": "mdi:plus",                     "usage": "Add item, create new, open form" },
+          { "name": "add_circle",        "mdi": "mdi:plus-circle-outline",      "usage": "Add emphasis — floating action button" },
+          { "name": "remove",            "mdi": "mdi:minus",                    "usage": "Remove item, decrement quantity" },
+          { "name": "edit",              "mdi": "mdi:pencil-outline",           "usage": "Edit record, rename, inline edit" },
+          { "name": "delete",            "mdi": "mdi:trash-can-outline",        "usage": "Delete or remove permanently" },
+          { "name": "save",              "mdi": "mdi:content-save-outline",     "usage": "Save changes, download draft" },
+          { "name": "submit",            "mdi": "mdi:send-outline",             "usage": "Submit form, send message" },
+          { "name": "upload",            "mdi": "mdi:upload-outline",           "usage": "Upload file or image" },
+          { "name": "download",          "mdi": "mdi:download-outline",         "usage": "Download file, export data" },
+          { "name": "copy",              "mdi": "mdi:content-copy",             "usage": "Copy to clipboard" },
+          { "name": "share",             "mdi": "mdi:share-variant-outline",    "usage": "Share case, share product link" },
+          { "name": "refresh",           "mdi": "mdi:refresh",                  "usage": "Reload data, retry failed action" },
+          { "name": "undo",              "mdi": "mdi:undo",                     "usage": "Undo last action" },
+          { "name": "redo",              "mdi": "mdi:redo",                     "usage": "Redo undone action" },
+          { "name": "search",            "mdi": "mdi:magnify",                  "usage": "Search products, vendors, cases" },
+          { "name": "print",             "mdi": "mdi:printer-outline",          "usage": "Print case summary or receipt" }
+        ]
+      },
+      "commerce": {
+        "description": "Marketplace, cart, and transaction icons",
+        "icons": [
+          { "name": "cart",              "mdi": "mdi:cart-outline",             "usage": "Shopping cart, funeral case basket" },
+          { "name": "cart_add",          "mdi": "mdi:cart-plus",                "usage": "Add product to funeral case" },
+          { "name": "cart_remove",       "mdi": "mdi:cart-remove",              "usage": "Remove product from funeral case" },
+          { "name": "cart_check",        "mdi": "mdi:cart-check",               "usage": "Case items confirmed / ready" },
+          { "name": "tag",               "mdi": "mdi:tag-outline",              "usage": "Product label, price tag (future)" },
+          { "name": "store",             "mdi": "mdi:storefront-outline",       "usage": "Vendor storefront, marketplace entry" },
+          { "name": "package",           "mdi": "mdi:package-variant-closed",   "usage": "Physical product item" },
+          { "name": "package_open",      "mdi": "mdi:package-variant",          "usage": "Opened / delivered product" },
+          { "name": "truck",             "mdi": "mdi:truck-outline",            "usage": "Transport vendor, delivery in progress" },
+          { "name": "truck_check",       "mdi": "mdi:truck-check-outline",      "usage": "Delivery confirmed / completed" },
+          { "name": "receipt",           "mdi": "mdi:receipt-text-outline",     "usage": "Order summary, case item detail" },
+          { "name": "barcode",           "mdi": "mdi:barcode-scan",             "usage": "Product scan, variant identifier" },
+          { "name": "wishlist",          "mdi": "mdi:heart-outline",            "usage": "Save product for later (future)" },
+          { "name": "compare",           "mdi": "mdi:compare",                  "usage": "Compare vendor products side by side" }
+        ]
+      },
+      "filters_and_sorting": {
+        "description": "Data filtering, sorting, and view controls",
+        "icons": [
+          { "name": "filter",            "mdi": "mdi:filter-outline",           "usage": "Open filter panel" },
+          { "name": "filter_active",     "mdi": "mdi:filter",                   "usage": "Filter is currently applied (filled)" },
+          { "name": "filter_remove",     "mdi": "mdi:filter-remove-outline",    "usage": "Clear active filter" },
+          { "name": "sort",              "mdi": "mdi:sort",                     "usage": "Generic sort toggle" },
+          { "name": "sort_asc",          "mdi": "mdi:sort-ascending",           "usage": "Sort A→Z, oldest→newest" },
+          { "name": "sort_desc",         "mdi": "mdi:sort-descending",          "usage": "Sort Z→A, newest→oldest" },
+          { "name": "view_grid",         "mdi": "mdi:view-grid-outline",        "usage": "Switch to grid / card view" },
+          { "name": "view_list",         "mdi": "mdi:view-list-outline",        "usage": "Switch to list / table view" },
+          { "name": "view_columns",      "mdi": "mdi:view-column-outline",      "usage": "Column layout toggle" },
+          { "name": "tune",              "mdi": "mdi:tune-vertical",            "usage": "Advanced filter / settings panel" },
+          { "name": "category",          "mdi": "mdi:shape-outline",            "usage": "Browse by service category" },
+          { "name": "tag_multiple",      "mdi": "mdi:tag-multiple-outline",     "usage": "Multi-tag or multi-category filter" }
+        ]
+      },
+      "status_and_feedback": {
+        "description": "State indicators, alerts, and feedback",
+        "icons": [
+          { "name": "check",             "mdi": "mdi:check-circle-outline",     "usage": "Success, completed, confirmed" },
+          { "name": "check_filled",      "mdi": "mdi:check-circle",             "usage": "Strong success state (filled)" },
+          { "name": "pending",           "mdi": "mdi:clock-outline",            "usage": "Awaiting action, pending review" },
+          { "name": "in_progress",       "mdi": "mdi:progress-clock",           "usage": "Vendor preparing item" },
+          { "name": "rejected",          "mdi": "mdi:close-circle-outline",     "usage": "Rejected, failed, blocked" },
+          { "name": "warning",           "mdi": "mdi:alert-outline",            "usage": "At-risk, caution, important notice" },
+          { "name": "info",              "mdi": "mdi:information-outline",      "usage": "Informational tooltip or note" },
+          { "name": "lock",              "mdi": "mdi:lock-outline",             "usage": "Locked feature, approval required" },
+          { "name": "unlock",            "mdi": "mdi:lock-open-outline",        "usage": "Access granted, feature available" },
+          { "name": "eye",               "mdi": "mdi:eye-outline",              "usage": "View details, show password" },
+          { "name": "eye_off",           "mdi": "mdi:eye-off-outline",          "usage": "Hide details, mask password" },
+          { "name": "flag",              "mdi": "mdi:flag-outline",             "usage": "Flag case or product for review" },
+          { "name": "pin",               "mdi": "mdi:pin-outline",              "usage": "Pin important case or note" }
+        ]
+      },
+      "platform": {
+        "description": "Core Amahoro platform concepts — cases, vendors, admin",
+        "icons": [
+          { "name": "funeral_case",      "mdi": "mdi:clipboard-text-outline",   "usage": "Funeral case, primary work unit" },
+          { "name": "case_add",          "mdi": "mdi:clipboard-plus-outline",   "usage": "Create new funeral case" },
+          { "name": "case_check",        "mdi": "mdi:clipboard-check-outline",  "usage": "Completed funeral case" },
+          { "name": "deceased",          "mdi": "mdi:account-heart-outline",    "usage": "Deceased person details" },
+          { "name": "vendor",            "mdi": "mdi:badge-account-outline",    "usage": "Vendor profile, business account" },
+          { "name": "vendor_approved",   "mdi": "mdi:shield-check-outline",     "usage": "Verified / approved vendor" },
+          { "name": "customer",          "mdi": "mdi:account-outline",          "usage": "Customer / family representative" },
+          { "name": "admin",             "mdi": "mdi:account-cog-outline",      "usage": "Admin user, platform operator" },
+          { "name": "team",              "mdi": "mdi:account-group-outline",    "usage": "Multiple users, family group" },
+          { "name": "service",           "mdi": "mdi:shape-outline",            "usage": "Service category (caskets, flowers…)" },
+          { "name": "product",           "mdi": "mdi:cube-outline",             "usage": "Individual vendor product listing" },
+          { "name": "variant",           "mdi": "mdi:palette-outline",          "usage": "Product variant (size, color, style)" },
+          { "name": "measurement",       "mdi": "mdi:ruler",                    "usage": "Measurement-required product flag" },
+          { "name": "custom_request",    "mdi": "mdi:comment-edit-outline",     "usage": "Custom request / special instructions" },
+          { "name": "moderation",        "mdi": "mdi:gavel",                    "usage": "Admin moderation queue" },
+          { "name": "location",          "mdi": "mdi:map-marker-outline",       "usage": "Funeral venue, vendor address" },
+          { "name": "calendar",          "mdi": "mdi:calendar-outline",         "usage": "Funeral date, date of passing" },
+          { "name": "notification",      "mdi": "mdi:bell-outline",             "usage": "In-app notification, case update" },
+          { "name": "document",          "mdi": "mdi:file-document-outline",    "usage": "Supporting document, business profile" },
+          { "name": "settings",          "mdi": "mdi:cog-outline",              "usage": "Account settings, platform config" }
+        ]
+      }
+    }
+  },
+
+  "rules": {
+    "never_use_pure_black": "Use #2e2e2e (deep-gray) for all foreground text, not #000000",
+    "no_extra_accent_colors": "All color is derived from #2e2e2e and its opacity tints only",
+    "font_smoothing_required": "Apply -webkit-font-smoothing: antialiased on body",
+    "min_font_size": "10px — never go below this",
+    "heading_font": "Merriweather always for h1–h6 and display text",
+    "body_font": "Lato always for body copy, labels, captions, and UI text",
+    "calm_whitespace": "The platform serves grieving families — never crowd or rush the layout",
+    "hover_color_rule": "Hover states use charcoal (#1a1a1a) or border tint — never a new color",
+    "border_default": "#e0e0e0 — transitions to rgba(46,46,46,0.30) on hover",
+    "transition_consistency": "All transitions must use 200ms duration. No abrupt state changes."
+  }
+}

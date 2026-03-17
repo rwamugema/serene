@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+  ACTIVE
+}
+
+enum ProductStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  DEACTIVATED
+}
+
+enum CaseStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum FulfilmentStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  IN_PROGRESS
+  READY
+  DELIVERED
+}
+
+model User {
+  id        String     @id @default(uuid())
+  name      String
+  email     String     @unique
+  phone     String     @default("UNKNOWN")
+  role      Role       @default(CUSTOMER)
+  password  String?
+  status    UserStatus @default(PENDING)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  vendor       Vendor?
+  funeralCases FuneralCase[]
+}
+
+model Vendor {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  businessName      String
+  address           String?
+  description       String?
+  serviceCategories String[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products  Product[]
+  caseItems FuneralCaseItem[]
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id                   String        @id @default(uuid())
+  vendorId             String
+  serviceId            String
+  name                 String        @db.VarChar(100)
+  description          String?       @db.VarChar(1000)
+  price                Decimal?      @db.Decimal(10, 2)
+  imageUrls            String[]
+  status               ProductStatus @default(PENDING)
+  hasVariants          Boolean       @default(false)
+  variants             String[]
+  requiresMeasurements Boolean       @default(false)
+  measurementLabels    String[]
+  allowCustomRequests  Boolean       @default(false)
+  rejectionReason      String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  vendor    Vendor            @relation(fields: [vendorId], references: [id])
+  service   Service           @relation(fields: [serviceId], references: [id])
+  caseItems FuneralCaseItem[]
+}
+
+model FuneralCase {
+  id             String     @id @default(uuid())
+  customerId     String?
+  guestName      String?
+  guestEmail     String?
+  guestPhone     String?
+  trackingToken  String     @unique @default(uuid())
+  deceasedName   String
+  dateOfPassing  DateTime
+  funeralDate    DateTime
+  funeralTime    String?
+  location       String
+  notes          String?
+  status         CaseStatus @default(DRAFT)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  customer User?             @relation(fields: [customerId], references: [id])
+  items    FuneralCaseItem[]
+}
+
+model FuneralCaseItem {
+  id              String           @id @default(uuid())
+  funeralCaseId   String
+  productId       String
+  vendorId        String
+  selectedVariant String?
+  measurements    Json?
+  customRequest   String?
+  vendorStatus    FulfilmentStatus @default(PENDING)
+  rejectionReason String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  funeralCase FuneralCase @relation(fields: [funeralCaseId], references: [id])
+  product     Product     @relation(fields: [productId], references: [id])
+  vendor      Vendor      @relation(fields: [vendorId], references: [id])
+}

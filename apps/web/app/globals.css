@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep-gray: #2e2e2e;
+  --charcoal: #1a1a1a;
+  --soft-white: #f5f5f5;
+}
+
+@layer base {
+  html {
+    background-color: #f5f5f5;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f5f5f5;
+    color: #2e2e2e;
+    font-family: var(--font-lato), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-merriweather), Georgia, serif;
+  }
+
+  ::selection {
+    background: rgba(46, 46, 46, 0.22);
+    color: #2e2e2e;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    background-color: #2e2e2e;
+    color: #f5f5f5;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    transition: background-color 200ms, box-shadow 200ms;
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-gold:hover {
+    background-color: #1a1a1a;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-outline-gold {
+    border: 1.5px solid #2e2e2e;
+    color: #2e2e2e;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    transition: background-color 200ms, color 200ms;
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-outline-gold:hover {
+    background-color: #2e2e2e;
+    color: #f5f5f5;
+  }
+
+  .card-dark {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 250ms, box-shadow 250ms;
+  }
+  .card-dark:hover {
+    border-color: rgba(46, 46, 46, 0.3);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .section-title {
+    font-family: var(--font-merriweather), Georgia, serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #2e2e2e;
+    margin-bottom: 8px;
+  }
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: 36px;
+    }
+  }
+
+  .section-subtitle {
+    font-family: var(--font-lato), Arial, sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    color: rgba(46, 46, 46, 0.6);
+    margin-bottom: 40px;
+  }
+  @media (min-width: 768px) {
+    .section-subtitle {
+      font-size: 18px;
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(46, 46, 46, 0.44);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e2e2e;
+}
